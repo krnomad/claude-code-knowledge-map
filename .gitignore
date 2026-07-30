@@ -1,5 +1,6 @@
 .DS_Store
 .superpowers/
+.worktrees/
 .venv/
 __pycache__/
 .pytest_cache/
@@ -7,4 +8,3 @@ __pycache__/
 node_modules/
 web/dist/
 data/raw/
-
