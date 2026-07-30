@@ -54,11 +54,50 @@ class Manifest(BaseModel):
 
     def target_urls(self) -> tuple[str, ...]:
         return tuple(
-            url
-            for document in self.documents
-            for url in (document.url, document.markdown_url)
+            url for document in self.documents for url in (document.url, document.markdown_url)
         )
 
     def is_allowed(self, url: str) -> bool:
         return url in frozenset(self.target_urls())
 
+
+class CodeBlock(BaseModel):
+    language: str | None = None
+    code: str
+
+
+class Table(BaseModel):
+    headers: list[str]
+    rows: list[list[str]]
+
+
+class ImageRef(BaseModel):
+    alt: str
+    url: str
+
+
+class Section(BaseModel):
+    id: str
+    heading: str
+    level: int
+    heading_path: list[str]
+    markdown: str
+    plain_text: str
+    code_blocks: list[CodeBlock]
+    tables: list[Table]
+    images: list[ImageRef]
+
+
+class NormalizedDocument(BaseModel):
+    id: str
+    category: Literal["core-concepts", "using-claude-code"]
+    title: str
+    canonical_url: str
+    markdown_url: str
+    fetched_at: str
+    html_sha256: str
+    markdown_sha256: str
+    markdown: str
+    sections: list[Section]
+    internal_links: list[str]
+    outbound_links: list[str]

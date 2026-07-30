@@ -10,10 +10,7 @@ def test_manifest_has_exact_approved_boundary() -> None:
 
     assert len(manifest.documents) == 11
     assert len(set(manifest.target_urls())) == 22
-    assert all(
-        url.startswith("https://code.claude.com/docs/ko/")
-        for url in manifest.target_urls()
-    )
+    assert all(url.startswith("https://code.claude.com/docs/ko/") for url in manifest.target_urls())
     assert sum(doc.category == "core-concepts" for doc in manifest.documents) == 5
     assert sum(doc.category == "using-claude-code" for doc in manifest.documents) == 6
 
