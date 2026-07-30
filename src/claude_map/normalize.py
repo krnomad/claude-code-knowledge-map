@@ -20,9 +20,7 @@ HTML_HEADING_RE = re.compile(
     r"""<h([2-6])\s+id=(["'])([^"']+)\2[^>]*>\s*(.*?)\s*</h\1>""",
     re.DOTALL | re.IGNORECASE,
 )
-HEADING_MARKER_RE = re.compile(
-    r"^@@CLAUDE_MAP_HEADING@@ ([2-6]) (\S+) (.+)$"
-)
+HEADING_MARKER_RE = re.compile(r"^@@CLAUDE_MAP_HEADING@@ ([2-6]) (\S+) (.+)$")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+['\"][^'\"]+['\"])?\)")
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+['\"][^'\"]+['\"])?\)")
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")

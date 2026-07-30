@@ -172,3 +172,41 @@ class ConceptMapModel(BaseModel):
 class ValidationIssue(BaseModel):
     code: str
     message: str
+
+
+class ResolvedSource(BaseModel):
+    document_id: str
+    section_id: str
+    title: str
+    section_heading: str
+    url: str
+
+
+class FrontendCluster(BaseModel):
+    id: str
+    title: str
+    eyebrow: str
+    definition: str
+    why_it_matters: str
+    core_questions: list[str]
+    keywords: list[str]
+    explanation: str
+    example: str
+    related_concept_ids: list[str]
+    sources: list[ResolvedSource]
+
+
+class DocumentSummary(BaseModel):
+    id: str
+    title: str
+    category: Literal["core-concepts", "using-claude-code"]
+    url: str
+
+
+class ConceptMapPayload(BaseModel):
+    generated_at: str
+    source_count: int
+    title: str
+    description: str
+    clusters: list[FrontendCluster]
+    documents: list[DocumentSummary]
