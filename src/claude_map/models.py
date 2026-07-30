@@ -1,3 +1,4 @@
+import hashlib
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -101,3 +102,42 @@ class NormalizedDocument(BaseModel):
     sections: list[Section]
     internal_links: list[str]
     outbound_links: list[str]
+
+
+class CapturedResponse(BaseModel):
+    url: str
+    status: int
+    content_type: str
+    body: str
+    fetched_at: str
+    sha256: str
+
+    @classmethod
+    def from_body(
+        cls,
+        *,
+        url: str,
+        status: int,
+        content_type: str,
+        body: str,
+        fetched_at: str,
+    ) -> "CapturedResponse":
+        return cls(
+            url=url,
+            status=status,
+            content_type=content_type,
+            body=body,
+            fetched_at=fetched_at,
+            sha256=hashlib.sha256(body.encode("utf-8")).hexdigest(),
+        )
+
+
+class CrawlReport(BaseModel):
+    generated_at: str
+    expected_documents: int
+    expected_responses: int
+    successful_html: int
+    successful_markdown: int
+    failed_urls: list[str]
+    unexpected_urls: list[str]
+    valid: bool
