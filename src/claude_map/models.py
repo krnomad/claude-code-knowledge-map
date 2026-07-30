@@ -79,6 +79,7 @@ class ImageRef(BaseModel):
 
 class Section(BaseModel):
     id: str
+    source_anchor: str | None
     heading: str
     level: int
     heading_path: list[str]

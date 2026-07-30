@@ -15,7 +15,14 @@ from claude_map.models import (
 )
 
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$")
-FENCE_RE = re.compile(r"^[ \t]*```([A-Za-z0-9_+.-]*)[ \t]*$")
+FENCE_RE = re.compile(r"^[ \t]*```([^`]*)$")
+HTML_HEADING_RE = re.compile(
+    r"""<h([2-6])\s+id=(["'])([^"']+)\2[^>]*>\s*(.*?)\s*</h\1>""",
+    re.DOTALL | re.IGNORECASE,
+)
+HEADING_MARKER_RE = re.compile(
+    r"^@@CLAUDE_MAP_HEADING@@ ([2-6]) (\S+) (.+)$"
+)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+['\"][^'\"]+['\"])?\)")
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+['\"][^'\"]+['\"])?\)")
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")
@@ -30,6 +37,7 @@ class SourceDriftError(ValueError):
 class MarkdownSection:
     heading: str
     level: int
+    source_anchor: str | None
     heading_path: tuple[str, ...]
     body: str
 
@@ -59,6 +67,7 @@ def normalize_document(
     sections = [
         Section(
             id=stable_section_id(spec.id, section.heading_path),
+            source_anchor=section.source_anchor,
             heading=section.heading,
             level=section.level,
             heading_path=list(section.heading_path),
@@ -100,12 +109,14 @@ def extract_main_title(html: str) -> str:
 
 
 def parse_markdown_sections(markdown: str) -> tuple[str, list[MarkdownSection]]:
-    lines = markdown.splitlines()
+    prepared_markdown, uses_html_headings = inject_heading_markers(markdown)
+    lines = prepared_markdown.splitlines()
     title: str | None = None
     sections: list[MarkdownSection] = []
     stack: list[tuple[int, str]] = []
     current_heading: str | None = None
     current_level = 0
+    current_source_anchor: str | None = None
     current_path: tuple[str, ...] = ()
     body: list[str] = []
     in_fence = False
@@ -117,6 +128,7 @@ def parse_markdown_sections(markdown: str) -> tuple[str, list[MarkdownSection]]:
                 MarkdownSection(
                     heading=current_heading,
                     level=current_level,
+                    source_anchor=current_source_anchor,
                     heading_path=current_path,
                     body="\n".join(body).strip(),
                 )
@@ -130,6 +142,21 @@ def parse_markdown_sections(markdown: str) -> tuple[str, list[MarkdownSection]]:
                 body.append(line)
             continue
 
+        marker_match = HEADING_MARKER_RE.match(line)
+        if marker_match and not in_fence:
+            flush()
+            level = int(marker_match.group(1))
+            source_anchor = marker_match.group(2)
+            heading = marker_match.group(3).strip()
+            while stack and stack[-1][0] >= level:
+                stack.pop()
+            stack.append((level, heading))
+            current_heading = heading
+            current_level = level
+            current_source_anchor = source_anchor
+            current_path = tuple(item[1] for item in stack)
+            continue
+
         heading_match = None if in_fence else HEADING_RE.match(line)
         if not heading_match:
             if current_heading is not None:
@@ -141,8 +168,10 @@ def parse_markdown_sections(markdown: str) -> tuple[str, list[MarkdownSection]]:
         if level == 1 and title is None:
             title = heading
             continue
-        if level == 1:
-            raise SourceDriftError("multiple top-level Markdown titles")
+        if uses_html_headings or level == 1:
+            if current_heading is not None:
+                body.append(line)
+            continue
 
         flush()
         while stack and stack[-1][0] >= level:
@@ -150,12 +179,28 @@ def parse_markdown_sections(markdown: str) -> tuple[str, list[MarkdownSection]]:
         stack.append((level, heading))
         current_heading = heading
         current_level = level
+        current_source_anchor = None
         current_path = tuple(item[1] for item in stack)
 
     flush()
     if title is None:
         raise SourceDriftError("title missing from Markdown")
     return title, sections
+
+
+def inject_heading_markers(markdown: str) -> tuple[str, bool]:
+    found = False
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal found
+        found = True
+        level = match.group(1)
+        anchor = match.group(3)
+        fragment = lxml_html.fromstring(f"<div>{match.group(4)}</div>")
+        heading = " ".join(fragment.text_content().split())
+        return f"\n@@CLAUDE_MAP_HEADING@@ {level} {anchor} {heading}\n"
+
+    return HTML_HEADING_RE.sub(replace, markdown), found
 
 
 def clean_heading(value: str) -> str:
@@ -173,7 +218,8 @@ def extract_code_blocks(markdown: str) -> list[CodeBlock]:
         match = FENCE_RE.match(line)
         if match and not in_fence:
             in_fence = True
-            language = match.group(1) or None
+            info = match.group(1).strip()
+            language = info.split(maxsplit=1)[0] if info else None
             code_lines = []
         elif match and in_fence:
             blocks.append(CodeBlock(language=language, code="\n".join(code_lines).strip()))

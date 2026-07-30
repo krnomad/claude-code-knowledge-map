@@ -6,6 +6,7 @@ from claude_map.models import DocumentSpec
 from claude_map.normalize import (
     SourceDriftError,
     normalize_document,
+    parse_markdown_sections,
     stable_section_id,
 )
 
@@ -73,3 +74,75 @@ def test_normalize_keeps_navigation_out_of_clean_markdown(
 
     assert "전역 탐색" not in document.markdown
     assert "이 페이지가 도움이 되었나요?" not in document.markdown
+
+
+def test_parser_ignores_h1_inside_attributed_code_fence() -> None:
+    markdown = """# 문서 제목
+
+## 예시
+
+```markdown CLAUDE.md theme={null}
+# 코드 스타일
+- ES 모듈을 사용하세요
+```
+
+## 다음
+
+본문
+"""
+
+    title, sections = parse_markdown_sections(markdown)
+
+    assert title == "문서 제목"
+    assert [section.heading for section in sections] == ["예시", "다음"]
+
+
+def test_parser_ignores_secondary_h1_in_mdx_example_data() -> None:
+    markdown = """# 문서 제목
+
+## 지도
+
+example: `# Local environment
+.env
+
+# API credentials
+config/secrets.json`,
+
+## 다음
+
+본문
+"""
+
+    _, sections = parse_markdown_sections(markdown)
+
+    assert [section.heading for section in sections] == ["지도", "다음"]
+
+
+def test_parser_uses_official_html_heading_tags_and_preserves_anchors() -> None:
+    markdown = """# 문서 제목
+
+## Commands
+
+이 제목은 인터랙티브 예제 데이터입니다.
+
+<h2 id="the-agentic-loop">
+  에이전트 루프
+</h2>
+
+루프 설명
+
+<h3 id="tools">
+  도구
+</h3>
+
+도구 설명
+"""
+
+    _, sections = parse_markdown_sections(markdown)
+
+    assert [section.heading for section in sections] == ["에이전트 루프", "도구"]
+    assert [section.level for section in sections] == [2, 3]
+    assert [section.source_anchor for section in sections] == [
+        "the-agentic-loop",
+        "tools",
+    ]
