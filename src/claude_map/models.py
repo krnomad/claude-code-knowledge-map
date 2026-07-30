@@ -2,7 +2,7 @@ import hashlib
 from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class DocumentSpec(BaseModel):
@@ -142,3 +142,33 @@ class CrawlReport(BaseModel):
     failed_urls: list[str]
     unexpected_urls: list[str]
     valid: bool
+
+
+class SourceRef(BaseModel):
+    document_id: str
+    section_id: str
+
+
+class ConceptCluster(BaseModel):
+    id: str
+    title: str
+    eyebrow: str
+    definition: str
+    why_it_matters: str
+    core_questions: list[str] = Field(min_length=3, max_length=3)
+    keywords: list[str] = Field(min_length=5, max_length=10)
+    explanation: str
+    example: str
+    related_concept_ids: list[str] = Field(min_length=2, max_length=4)
+    source_refs: list[SourceRef] = Field(min_length=3)
+
+
+class ConceptMapModel(BaseModel):
+    title: str
+    description: str
+    clusters: list[ConceptCluster] = Field(min_length=5, max_length=5)
+
+
+class ValidationIssue(BaseModel):
+    code: str
+    message: str

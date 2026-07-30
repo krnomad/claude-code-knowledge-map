@@ -1,0 +1,71 @@
+{
+  "documents": [
+    {
+      "category": "core-concepts",
+      "id": "how-claude-code-works",
+      "title": "Claude Code의 작동 방식",
+      "url": "https://code.claude.com/docs/ko/how-claude-code-works"
+    },
+    {
+      "category": "core-concepts",
+      "id": "features-overview",
+      "title": "Claude Code 확장하기",
+      "url": "https://code.claude.com/docs/ko/features-overview"
+    },
+    {
+      "category": "core-concepts",
+      "id": "claude-directory",
+      "title": ".claude 디렉토리 탐색",
+      "url": "https://code.claude.com/docs/ko/claude-directory"
+    },
+    {
+      "category": "core-concepts",
+      "id": "context-window",
+      "title": "컨텍스트 윈도우 살펴보기",
+      "url": "https://code.claude.com/docs/ko/context-window"
+    },
+    {
+      "category": "core-concepts",
+      "id": "prompt-caching",
+      "title": "Claude Code가 프롬프트 캐싱을 사용하는 방법",
+      "url": "https://code.claude.com/docs/ko/prompt-caching"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "memory",
+      "title": "Claude가 프로젝트를 기억하는 방법",
+      "url": "https://code.claude.com/docs/ko/memory"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "permission-modes",
+      "title": "권한 모드 선택",
+      "url": "https://code.claude.com/docs/ko/permission-modes"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "sessions",
+      "title": "세션 관리",
+      "url": "https://code.claude.com/docs/ko/sessions"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "common-workflows",
+      "title": "일반적인 워크플로우",
+      "url": "https://code.claude.com/docs/ko/common-workflows"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "prompt-library",
+      "title": "프롬프트 라이브러리",
+      "url": "https://code.claude.com/docs/ko/prompt-library"
+    },
+    {
+      "category": "using-claude-code",
+      "id": "best-practices",
+      "title": "Claude Code 모범 사례",
+      "url": "https://code.claude.com/docs/ko/best-practices"
+    }
+  ],
+  "generated_at": "2026-07-30T21:36:29.017817Z"
+}
