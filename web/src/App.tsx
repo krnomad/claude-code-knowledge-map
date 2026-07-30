@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ConceptMap } from "./components/ConceptMap";
 import { DetailPanel } from "./components/DetailPanel";
 import { loadConceptMap } from "./data";
+import { filterConcepts } from "./lib/filterConcepts";
 import type { ConceptMapPayload } from "./types";
 
 
@@ -21,6 +22,7 @@ export function App({ initialData }: AppProps) {
   const [data, setData] = useState<ConceptMapPayload | null>(initialData ?? null);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(conceptFromHash);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     if (initialData) {
@@ -43,6 +45,10 @@ export function App({ initialData }: AppProps) {
     () => data?.clusters.find((cluster) => cluster.id === selectedId) ?? null,
     [data, selectedId]
   );
+  const matchingIds = useMemo(
+    () => new Set(data ? filterConcepts(data.clusters, query).map((cluster) => cluster.id) : []),
+    [data, query]
+  );
 
   const selectConcept = (id: string) => {
     setSelectedId(id);
@@ -53,6 +59,21 @@ export function App({ initialData }: AppProps) {
     setSelectedId(null);
     window.history.pushState({}, "", window.location.pathname);
   };
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+      if (query) {
+        setQuery("");
+      } else if (selectedId) {
+        clearConcept();
+      }
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [query, selectedId]);
 
   if (error) {
     return <main className="load-state"><h1>지도를 열 수 없습니다</h1><p>{error}</p></main>;
@@ -83,6 +104,9 @@ export function App({ initialData }: AppProps) {
         <ConceptMap
           clusters={data.clusters}
           selectedId={selectedId}
+          query={query}
+          matchingIds={matchingIds}
+          onQueryChange={setQuery}
           onSelect={selectConcept}
         />
         {selected && (
@@ -102,4 +126,3 @@ export function App({ initialData }: AppProps) {
     </main>
   );
 }
-

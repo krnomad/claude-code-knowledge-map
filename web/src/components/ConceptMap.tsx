@@ -4,6 +4,9 @@ import type { ConceptCluster } from "../types";
 interface ConceptMapProps {
   clusters: ConceptCluster[];
   selectedId: string | null;
+  query: string;
+  matchingIds: Set<string>;
+  onQueryChange: (query: string) => void;
   onSelect: (id: string) => void;
 }
 
@@ -18,7 +21,16 @@ const relationPairs = [
 ];
 
 
-export function ConceptMap({ clusters, selectedId, onSelect }: ConceptMapProps) {
+export function ConceptMap({
+  clusters,
+  selectedId,
+  query,
+  matchingIds,
+  onQueryChange,
+  onSelect
+}: ConceptMapProps) {
+  const hasQuery = query.trim().length > 0;
+
   return (
     <section className="atlas" aria-labelledby="atlas-heading">
       <div className="atlas-copy">
@@ -28,6 +40,33 @@ export function ConceptMap({ clusters, selectedId, onSelect }: ConceptMapProps) 
           11개 공식 문서를 다섯 개의 큰 개념으로 묶었습니다.
           궁금한 영역을 선택해 전체에서 세부로 들어가세요.
         </p>
+        <search className="concept-search">
+          <label htmlFor="concept-query">키워드로 큰 개념 찾기</label>
+          <div className="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="concept-query"
+              type="search"
+              value={query}
+              onChange={(event) => onQueryChange(event.target.value)}
+              placeholder="CLAUDE.md, 권한, MCP…"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => onQueryChange("")}
+                aria-label="검색어 지우기"
+              >
+                ×
+              </button>
+            )}
+          </div>
+          <output aria-live="polite">
+            {hasQuery
+              ? `${matchingIds.size}개 큰 개념에서 찾음`
+              : `${clusters.length}개 큰 개념을 한눈에`}
+          </output>
+        </search>
       </div>
 
       <div className="map-plane">
@@ -68,11 +107,12 @@ export function ConceptMap({ clusters, selectedId, onSelect }: ConceptMapProps) 
               type="button"
               className={`concept-node node-${cluster.id} ${
                 selectedId === cluster.id ? "is-selected" : ""
-              }`}
+              } ${hasQuery && !matchingIds.has(cluster.id) ? "is-muted" : ""}`}
               style={{ "--node-index": index } as React.CSSProperties}
               onClick={() => onSelect(cluster.id)}
               aria-pressed={selectedId === cluster.id}
               aria-label={`${cluster.title} — ${cluster.definition}`}
+              data-match={(!hasQuery || matchingIds.has(cluster.id)).toString()}
             >
               <span className="node-index">{cluster.eyebrow.slice(0, 2)}</span>
               <span className="node-copy">
@@ -110,4 +150,3 @@ function relationPath(from: string, to: string): string {
   const midpointY = (start[1] + end[1]) / 2 - 45;
   return `M${start[0]},${start[1]} Q${midpointX},${midpointY} ${end[0]},${end[1]}`;
 }
-

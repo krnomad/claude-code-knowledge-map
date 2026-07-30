@@ -97,4 +97,26 @@ describe("Claude Code knowledge map", () => {
 
     expect(screen.getByRole("heading", { name: "작동 원리" })).toBeVisible();
   });
+
+  it("finds a big concept from a familiar keyword without hiding the forest", async () => {
+    const user = userEvent.setup();
+    render(<App initialData={fixturePayload} />);
+
+    const search = screen.getByRole("searchbox", { name: "키워드로 큰 개념 찾기" });
+    await user.type(search, "mCp");
+
+    expect(screen.getByText("1개 큰 개념에서 찾음")).toBeVisible();
+    expect(screen.getByRole("button", { name: /능력 확장/ })).toHaveAttribute(
+      "data-match",
+      "true"
+    );
+    expect(screen.getByRole("button", { name: /작동 원리/ })).toHaveAttribute(
+      "data-match",
+      "false"
+    );
+
+    await user.keyboard("{Escape}");
+    expect(search).toHaveValue("");
+    expect(screen.getByText("3개 큰 개념을 한눈에")).toBeVisible();
+  });
 });
