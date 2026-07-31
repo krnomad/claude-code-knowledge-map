@@ -12,6 +12,12 @@ from pydantic import BaseModel, Field, model_validator
 
 from claude_map.models import NormalizedDocument
 
+KOREAN_FONT_CANDIDATES = (
+    Path("/System/Library/Fonts/AppleSDGothicNeo.ttc"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+)
+
 
 class VisualNode(BaseModel):
     id: str
@@ -172,16 +178,15 @@ def _visual_svg(spec: VisualSpec, resolved_sources: list[dict[str, str]]) -> str
 
 
 def _font(size: int, *, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = [
-        Path("/System/Library/Fonts/AppleSDGothicNeo.ttc"),
-        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-    ]
-    for path in candidates:
+    for path in KOREAN_FONT_CANDIDATES:
         if path.exists():
-            index = 7 if bold and path.suffix == ".ttc" else 0
+            if "NotoSansCJK-Bold" in path.name and not bold:
+                continue
+            index = 1 if path.name.startswith("NotoSansCJK") else 7 if bold else 0
             return ImageFont.truetype(str(path), size=size, index=index)
-    return ImageFont.load_default()
+    raise RuntimeError(
+        "Korean font not found; install fonts-noto-cjk before building atlas PNGs"
+    )
 
 
 def _draw_png(spec: VisualSpec, output: Path) -> None:

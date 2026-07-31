@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
+from claude_map import visuals
 from claude_map.concepts import load_corpus
 from claude_map.visuals import build_visual_assets, load_visual_specs
 
@@ -40,3 +42,12 @@ def test_visual_generation_resolves_sources_and_writes_svg_png_and_manifest(
         assert image.size == (1600, 900)
     written = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert written["visuals"][0]["source_refs"]
+
+
+def test_visual_generation_fails_without_a_korean_font(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(visuals, "KOREAN_FONT_CANDIDATES", ())
+
+    with pytest.raises(RuntimeError, match="Korean font"):
+        visuals._font(18)
