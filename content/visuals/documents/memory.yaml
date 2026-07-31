@@ -1,0 +1,21 @@
+id: doc-memory
+title: 프로젝트 기억의 두 층
+kind: document
+description: 명시적 CLAUDE.md 지침과 Claude가 축적하는 자동 메모리의 역할 분리
+nodes:
+  - {id: rules, label: CLAUDE.md, detail: 사람이 관리하는 지속 규칙}
+  - {id: scope, label: 배치 범위, detail: 사용자와 프로젝트 및 하위 경로}
+  - {id: import, label: 추가 지침, detail: 필요한 파일을 명시적으로 가져오기}
+  - {id: auto, label: 자동 메모리, detail: 작업에서 관찰한 학습을 축적}
+  - {id: session, label: 새 세션, detail: 두 기억 층을 현재 맥락에 로드}
+edges:
+  - {source: rules, target: scope}
+  - {source: scope, target: import}
+  - {source: rules, target: session}
+  - {source: auto, target: session}
+source_refs:
+  - {document_id: memory, section_id: 7b23b60755f2, source_hash: a167dbab33553da700af527312915773152000912d80bcabfebd0da074b6bfb5}
+  - {document_id: memory, section_id: ad736fdd3607, source_hash: 88e0d58bdc394985014d087c29d2f8987eb4e40eb7952ae284865b9730b2e534}
+  - {document_id: memory, section_id: bec2643f1931, source_hash: 6e318812033d0d3222d5713fa54dc11169c5dc114f4fe2ec5eef2864df700183}
+alt_text: CLAUDE.md와 자동 메모리가 새 세션의 맥락으로 합쳐지는 두 층 구조
+caption: 지속 규칙은 명시적으로, 관찰된 학습은 자동 메모리로 분리합니다.

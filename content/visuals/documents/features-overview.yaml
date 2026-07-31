@@ -1,0 +1,21 @@
+id: doc-features-overview
+title: 확장 기능 계층도
+kind: document
+description: 기본 에이전트 루프 위에 지식, 위임, 자동화, 외부 연결을 더하는 방법
+nodes:
+  - {id: instructions, label: CLAUDE.md, detail: 항상 적용할 프로젝트 지침}
+  - {id: skills, label: Skills · Subagents, detail: 필요할 때 전문 절차와 위임 로드}
+  - {id: hooks, label: Hooks, detail: 이벤트에 반응하는 결정적 자동화}
+  - {id: mcp, label: MCP, detail: 외부 데이터와 도구를 연결}
+  - {id: plugins, label: Plugins, detail: 여러 확장을 설치 가능한 묶음으로 배포}
+edges:
+  - {source: instructions, target: skills}
+  - {source: skills, target: hooks}
+  - {source: hooks, target: mcp}
+  - {source: mcp, target: plugins}
+source_refs:
+  - {document_id: features-overview, section_id: 8f6bc32ff39d, source_hash: af0a5ba49ce1fc5e23547a2b09fe2c866bbe17c3b7bbe4704e7788a4a0db7743}
+  - {document_id: features-overview, section_id: ab4d9f3ba433, source_hash: 6d7518dc4e1662ac70341455d7668dcf1383f6e187f1a1cd4b4c9420a7c0a937}
+  - {document_id: features-overview, section_id: 5b2e120801cf, source_hash: 953e99b38cf3ee4aad76c0bfb7642e96002faf498bb17a81cb684c023042de93}
+alt_text: CLAUDE.md에서 Skills, Hooks, MCP, Plugins로 확장되는 기능 계층
+caption: 반복되는 마찰이 확인될 때 필요한 층만 더합니다.

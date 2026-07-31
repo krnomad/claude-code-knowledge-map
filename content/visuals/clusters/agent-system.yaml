@@ -1,0 +1,22 @@
+id: cluster-agent-system
+title: 큰 개념 01 · 작동 원리
+kind: cluster
+description: 모델과 도구, 컨텍스트와 검증이 하나의 에이전트 시스템으로 순환
+nodes:
+  - {id: user, label: 사용자 목표, detail: 원하는 결과와 행동 경계}
+  - {id: model, label: 모델 판단, detail: 현재 맥락에서 다음 행동 선택}
+  - {id: tools, label: 도구 행동, detail: 파일과 명령 및 외부 환경 조작}
+  - {id: result, label: 환경 결과, detail: 출력과 오류 및 변경된 상태}
+  - {id: verify, label: 검증 루프, detail: 결과를 다시 판단의 입력으로 사용}
+edges:
+  - {source: user, target: model}
+  - {source: model, target: tools}
+  - {source: tools, target: result}
+  - {source: result, target: verify}
+  - {source: verify, target: model}
+source_refs:
+  - {document_id: how-claude-code-works, section_id: 06f5823ff494, source_hash: 6353b427fd157e43488155b2d4c034848bed7d7a89f3a2e2acb3e93a9707c79c}
+  - {document_id: how-claude-code-works, section_id: 31cc7f6dfa7c, source_hash: f43cb41bd9e4c1585f511c0d767b95370998c37532923991aca9b0d9895e88cf}
+  - {document_id: how-claude-code-works, section_id: c112e11e79bb, source_hash: ac3dfa0dc784f5170ab532acfa7d71b1dab6a6f0201c3cebdc0e6f0004658232}
+alt_text: 사용자 목표에서 모델, 도구, 환경 결과, 검증을 거쳐 다시 모델로 돌아가는 시스템
+caption: Claude Code의 핵심은 도구를 쓰고 결과를 다시 읽는 순환입니다.

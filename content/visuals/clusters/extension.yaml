@@ -1,0 +1,21 @@
+id: cluster-extension
+title: 큰 개념 05 · 능력 확장
+kind: cluster
+description: 핵심 루프에 지식, 전문 절차, 위임, 자동화, 외부 연결을 최소 단위로 추가
+nodes:
+  - {id: instruction, label: 지침, detail: CLAUDE.md로 반복 규칙 유지}
+  - {id: skill, label: Skill, detail: 필요할 때 전문 절차를 로드}
+  - {id: subagent, label: Subagent, detail: 격리된 맥락으로 작업을 위임}
+  - {id: hook, label: Hook, detail: 이벤트 기반 동작을 결정적으로 실행}
+  - {id: mcp, label: MCP · Plugin, detail: 외부 도구 연결과 배포 단위}
+edges:
+  - {source: instruction, target: skill}
+  - {source: skill, target: subagent}
+  - {source: subagent, target: hook}
+  - {source: hook, target: mcp}
+source_refs:
+  - {document_id: features-overview, section_id: 8f6bc32ff39d, source_hash: af0a5ba49ce1fc5e23547a2b09fe2c866bbe17c3b7bbe4704e7788a4a0db7743}
+  - {document_id: features-overview, section_id: ab4d9f3ba433, source_hash: 6d7518dc4e1662ac70341455d7668dcf1383f6e187f1a1cd4b4c9420a7c0a937}
+  - {document_id: features-overview, section_id: 5b2e120801cf, source_hash: 953e99b38cf3ee4aad76c0bfb7642e96002faf498bb17a81cb684c023042de93}
+alt_text: 지침, Skill, Subagent, Hook, MCP와 Plugin으로 이어지는 확장 계층
+caption: 기본 루프로 시작하고 반복되는 마찰이 확인될 때 한 층씩 추가합니다.

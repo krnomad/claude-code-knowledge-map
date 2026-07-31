@@ -1,0 +1,21 @@
+id: doc-sessions
+title: 세션 생명주기
+kind: document
+description: 세션을 찾고 재개하며 이름을 붙이고 별도 흐름으로 분기하는 과정
+nodes:
+  - {id: discover, label: 세션 찾기, detail: 선택기가 저장된 대화를 검색}
+  - {id: resume, label: 재개, detail: 기존 대화와 작업 맥락을 이어가기}
+  - {id: name, label: 이름 지정, detail: 다시 찾기 쉬운 의미 있는 이름 부여}
+  - {id: fork, label: 분기, detail: 원본을 보존하고 다른 방향을 탐색}
+  - {id: checkpoint, label: 체크포인트, detail: 파일 변경 시점으로 되돌아가기}
+edges:
+  - {source: discover, target: resume}
+  - {source: resume, target: name}
+  - {source: resume, target: fork}
+  - {source: fork, target: checkpoint}
+source_refs:
+  - {document_id: sessions, section_id: a00eac503516, source_hash: d6466248be5e42af64974c38473fd7bb1e90d7feae1e88b1b330afb402158d7c}
+  - {document_id: sessions, section_id: 3265206fa0f4, source_hash: bfe5d71e4b58efdc1153b9c44a8ca719f49e19b80c784f65df2f31021a44b847}
+  - {document_id: sessions, section_id: 35e9c4de999f, source_hash: 1645d2e5f04176f49eee00cf2b446f8f4a89cbfc821d4e28f0b71e95784ff9a8}
+alt_text: 세션 찾기와 재개에서 이름 지정, 분기, 체크포인트로 이어지는 생명주기
+caption: 재개는 연속성을, 분기는 안전한 대안 탐색을 제공합니다.

@@ -1,0 +1,21 @@
+id: doc-permission-modes
+title: 권한 모드 선택 행렬
+kind: document
+description: 분석과 편집의 위험도에 따라 자율성의 경계를 선택하는 방법
+nodes:
+  - {id: default, label: Default, detail: 행동마다 표준 권한 규칙 적용}
+  - {id: plan, label: Plan, detail: 읽기와 분석만 수행하고 편집 차단}
+  - {id: edits, label: acceptEdits, detail: 승인된 파일 편집을 자동 허용}
+  - {id: auto, label: Auto, detail: 분류기가 작업 위험을 평가}
+  - {id: review, label: 검토 지점, detail: 되돌리기 어려운 행동은 사람 확인}
+edges:
+  - {source: default, target: plan}
+  - {source: plan, target: edits}
+  - {source: edits, target: auto}
+  - {source: auto, target: review}
+source_refs:
+  - {document_id: permission-modes, section_id: 4f852e19c144, source_hash: 7683a8830b562e7a97b65734fb6eaf443673da4c7a0570a1f419ff9ca66c5975}
+  - {document_id: permission-modes, section_id: 9cef9b9c986a, source_hash: 4d4fe5f729ff6f85607d1cd250020bf5fa4eb828d9562e7262a3bb3baebc522b}
+  - {document_id: permission-modes, section_id: bad96da154a7, source_hash: b5342d4e9efa337a1dbb4fb8d9b47da70c4ed03edc5692a15998303fea8ac1c9}
+alt_text: Default, Plan, acceptEdits, Auto와 사람 검토 지점을 비교한 권한 흐름
+caption: 안전은 모든 행동을 막는 것이 아니라 위험에 맞는 확인 지점을 두는 일입니다.

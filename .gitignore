@@ -10,3 +10,4 @@ node_modules/
 web/dist/
 data/raw/
 data/crawl-report.failed.json
+.gstack/

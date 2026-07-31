@@ -3,14 +3,22 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { App } from "./App";
+import type { ConceptMapPayload } from "./types";
 
 
-const fixturePayload = {
+const fixturePayload: ConceptMapPayload = {
   generated_at: "2026-07-30T00:00:00Z",
   source_count: 11,
   title: "Claude Code 지식 지도",
   description: "11개 공식 문서를 다섯 개의 큰 개념으로 재구성한 학습용 아틀라스",
-  documents: [],
+  documents: [
+    {
+      id: "how-claude-code-works",
+      title: "Claude Code의 작동 방식",
+      category: "core-concepts",
+      url: "https://code.claude.com/docs/ko/how-claude-code-works"
+    }
+  ],
   clusters: [
     {
       id: "context-memory",
@@ -72,7 +80,11 @@ describe("Claude Code knowledge map", () => {
 
     expect(screen.getByRole("heading", { name: "기억과 맥락" })).toBeVisible();
     expect(screen.getByText("핵심 질문")).toBeVisible();
-    expect(screen.getByRole("link", { name: /Claude Code의 작동 방식/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /이 사이트에서 읽기/ })).toHaveAttribute(
+      "href",
+      "#doc=how-claude-code-works&section=the-context-window&from=context-memory"
+    );
+    expect(screen.getByRole("link", { name: /공식 원문/ })).toHaveAttribute(
       "href",
       expect.stringContaining("#the-context-window")
     );
@@ -118,5 +130,11 @@ describe("Claude Code knowledge map", () => {
     await user.keyboard("{Escape}");
     expect(search).toHaveValue("");
     expect(screen.getByText("3개 큰 개념을 한눈에")).toBeVisible();
+  });
+
+  it("exposes the full document library from the map header", () => {
+    render(<App initialData={fixturePayload} />);
+
+    expect(screen.getByRole("button", { name: "문서 보관함 열기" })).toBeVisible();
   });
 });

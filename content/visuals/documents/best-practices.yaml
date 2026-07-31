@@ -1,0 +1,22 @@
+id: doc-best-practices
+title: 검증 가능한 위임
+kind: document
+description: 충분한 맥락에서 탐색하고 계획한 뒤 코드와 실제 결과를 확인하는 모범 흐름
+nodes:
+  - {id: context, label: 구체적 맥락, detail: 목적과 범위 및 제약을 전달}
+  - {id: explore, label: 먼저 탐색, detail: 관련 파일과 기존 패턴을 이해}
+  - {id: plan, label: 계획 합의, detail: 변경점과 성공 기준을 검토}
+  - {id: code, label: 작은 구현, detail: 검증 가능한 단위로 변경}
+  - {id: verify, label: 결과 검증, detail: 테스트와 화면 및 지표로 확인}
+edges:
+  - {source: context, target: explore}
+  - {source: explore, target: plan}
+  - {source: plan, target: code}
+  - {source: code, target: verify}
+  - {source: verify, target: explore}
+source_refs:
+  - {document_id: best-practices, section_id: 3ede5cdd35c1, source_hash: f205ca561d812596b870af34fe7d28e4938f1a82478543e2f9de3ba2ca8d5a70}
+  - {document_id: best-practices, section_id: 3c2cbbbc6221, source_hash: 24829b7a72cabb75471f77e9ca5dd44f68bd49546ddca7f717c43e1ac6ea3811}
+  - {document_id: best-practices, section_id: 24ef1775801d, source_hash: cb4abfec5dcc907d3a013463783866200ed34ab4a258b1896fc15bb8cdfe247d}
+alt_text: 구체적 맥락, 탐색, 계획, 구현, 검증으로 이어지는 위임 흐름
+caption: Claude에게 작업을 맡길 때 검증 수단까지 함께 제공합니다.

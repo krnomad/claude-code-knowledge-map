@@ -12,6 +12,12 @@ from claude_map.concepts import (
 from claude_map.manifest import load_manifest
 from claude_map.models import CrawlReport
 from claude_map.pipeline import run_crawl
+from claude_map.reader import build_reader_catalog, verify_mirror_snapshot, write_reader_data
+from claude_map.visuals import (
+    build_visual_assets,
+    load_visual_specs,
+    stamp_visual_source_hashes,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -30,6 +36,26 @@ def build_parser() -> argparse.ArgumentParser:
     build_data.add_argument("--corpus", type=Path, required=True)
     build_data.add_argument("--concepts", type=Path, required=True)
     build_data.add_argument("--output", type=Path, required=True)
+
+    build_reader = commands.add_parser("build-reader")
+    build_reader.add_argument("--corpus", type=Path, required=True)
+    build_reader.add_argument("--mirror-commit", required=True)
+    build_reader.add_argument("--mirror-updated-at", required=True)
+    build_reader.add_argument("--output", type=Path, required=True)
+
+    build_visuals = commands.add_parser("build-visuals")
+    build_visuals.add_argument("--corpus", type=Path, required=True)
+    build_visuals.add_argument("--specs", type=Path, required=True)
+    build_visuals.add_argument("--output", type=Path, required=True)
+
+    verify_mirror = commands.add_parser("verify-mirror")
+    verify_mirror.add_argument("--corpus", type=Path, required=True)
+    verify_mirror.add_argument("--mirror-dir", type=Path, required=True)
+    verify_mirror.add_argument("--manifest", type=Path, required=True)
+
+    stamp_visuals = commands.add_parser("stamp-visual-hashes")
+    stamp_visuals.add_argument("--corpus", type=Path, required=True)
+    stamp_visuals.add_argument("--specs", type=Path, required=True)
     return parser
 
 
@@ -48,6 +74,42 @@ def main() -> None:
         )
         write_frontend_payload(arguments.output, payload)
         print(arguments.output)
+        return
+
+    if arguments.command == "build-reader":
+        catalog, documents = build_reader_catalog(
+            load_corpus(arguments.corpus),
+            mirror_commit=arguments.mirror_commit,
+            mirror_updated_at=arguments.mirror_updated_at,
+        )
+        write_reader_data(arguments.output, catalog, documents)
+        print(arguments.output)
+        return
+
+    if arguments.command == "build-visuals":
+        build_visual_assets(
+            load_visual_specs(arguments.specs),
+            load_corpus(arguments.corpus),
+            arguments.output,
+        )
+        print(arguments.output)
+        return
+
+    if arguments.command == "verify-mirror":
+        verify_mirror_snapshot(
+            arguments.mirror_dir,
+            arguments.manifest,
+            load_corpus(arguments.corpus),
+        )
+        print("11 verified Korean mirror documents")
+        return
+
+    if arguments.command == "stamp-visual-hashes":
+        stamp_visual_source_hashes(
+            arguments.specs,
+            load_corpus(arguments.corpus),
+        )
+        print(arguments.specs)
         return
 
     manifest = load_manifest(arguments.manifest)

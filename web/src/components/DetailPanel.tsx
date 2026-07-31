@@ -1,20 +1,25 @@
-import type { ConceptCluster } from "../types";
+import type { AtlasVisualEntry, ConceptCluster } from "../types";
+import { AtlasVisual } from "../visuals/AtlasVisual";
 import { SourceList } from "./SourceList";
 
 
 interface DetailPanelProps {
   cluster: ConceptCluster;
   clusters: ConceptCluster[];
+  visual?: AtlasVisualEntry;
   onClose: () => void;
   onSelect: (id: string) => void;
+  onOpenSource: (documentId: string, anchor: string) => void;
 }
 
 
 export function DetailPanel({
   cluster,
   clusters,
+  visual,
   onClose,
-  onSelect
+  onSelect,
+  onOpenSource
 }: DetailPanelProps) {
   const related = cluster.related_concept_ids
     .map((id) => clusters.find((item) => item.id === id))
@@ -35,6 +40,8 @@ export function DetailPanel({
       </header>
 
       <div className="detail-scroll">
+        {visual && <AtlasVisual visual={visual} onOpenSource={onOpenSource} />}
+
         <section className="detail-section">
           <div className="section-kicker">WHY IT MATTERS</div>
           <h3>왜 알아야 할까</h3>
@@ -95,9 +102,8 @@ export function DetailPanel({
           </section>
         )}
 
-        <SourceList sources={cluster.sources} />
+        <SourceList sources={cluster.sources} conceptId={cluster.id} />
       </div>
     </aside>
   );
 }
-

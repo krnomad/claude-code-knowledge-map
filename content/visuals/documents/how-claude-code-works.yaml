@@ -1,0 +1,20 @@
+id: doc-how-claude-code-works
+title: 에이전트 루프 해부도
+kind: document
+description: Claude Code가 맥락을 모으고 도구를 사용한 뒤 결과를 검증하는 반복 구조
+nodes:
+  - {id: request, label: 요청 해석, detail: 목표와 제약을 현재 맥락에 놓기}
+  - {id: collect, label: 맥락 수집, detail: 파일과 상태를 도구로 조사하기}
+  - {id: act, label: 도구 실행, detail: 편집과 명령으로 환경에 행동하기}
+  - {id: verify, label: 결과 검증, detail: 출력과 테스트를 다음 판단에 연결하기}
+edges:
+  - {source: request, target: collect, label: 판단}
+  - {source: collect, target: act, label: 선택}
+  - {source: act, target: verify, label: 관찰}
+  - {source: verify, target: collect, label: 반복}
+source_refs:
+  - {document_id: how-claude-code-works, section_id: 06f5823ff494, source_hash: 6353b427fd157e43488155b2d4c034848bed7d7a89f3a2e2acb3e93a9707c79c}
+  - {document_id: how-claude-code-works, section_id: 31cc7f6dfa7c, source_hash: f43cb41bd9e4c1585f511c0d767b95370998c37532923991aca9b0d9895e88cf}
+  - {document_id: how-claude-code-works, section_id: c112e11e79bb, source_hash: ac3dfa0dc784f5170ab532acfa7d71b1dab6a6f0201c3cebdc0e6f0004658232}
+alt_text: 요청 해석, 맥락 수집, 도구 실행, 결과 검증이 순환하는 에이전트 루프
+caption: 한 번의 답변이 아니라 관찰과 행동이 다시 판단으로 돌아오는 반복입니다.

@@ -1,0 +1,21 @@
+id: cluster-safety-control
+title: 큰 개념 03 · 안전과 통제
+kind: cluster
+description: 위험에 따라 권한 모드와 사람 검토, 세션 분기와 체크포인트를 배치
+nodes:
+  - {id: inspect, label: 읽기와 분석, detail: Plan 모드에서 안전하게 조사}
+  - {id: edit, label: 되돌릴 수 있는 편집, detail: 승인 범위 안에서 자동화}
+  - {id: external, label: 외부 부작용, detail: 배포와 원격 변경은 별도 확인}
+  - {id: checkpoint, label: 체크포인트, detail: 파일 변경 시점으로 복원}
+  - {id: fork, label: 세션 분기, detail: 원본을 보존한 대안 탐색}
+edges:
+  - {source: inspect, target: edit}
+  - {source: edit, target: external}
+  - {source: edit, target: checkpoint}
+  - {source: inspect, target: fork}
+source_refs:
+  - {document_id: permission-modes, section_id: 4f852e19c144, source_hash: 7683a8830b562e7a97b65734fb6eaf443673da4c7a0570a1f419ff9ca66c5975}
+  - {document_id: permission-modes, section_id: bad96da154a7, source_hash: b5342d4e9efa337a1dbb4fb8d9b47da70c4ed03edc5692a15998303fea8ac1c9}
+  - {document_id: sessions, section_id: a00eac503516, source_hash: d6466248be5e42af64974c38473fd7bb1e90d7feae1e88b1b330afb402158d7c}
+alt_text: 분석, 편집, 외부 부작용에 권한과 체크포인트 및 세션 분기를 배치한 통제 지도
+caption: 자율성은 위험에 맞는 경계와 복구 수단이 있을 때 안전합니다.

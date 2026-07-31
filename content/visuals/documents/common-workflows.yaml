@@ -1,0 +1,22 @@
+id: doc-common-workflows
+title: 실전 작업 루프
+kind: document
+description: 코드베이스를 이해하고 계획한 뒤 변경과 검증을 반복하는 대표 흐름
+nodes:
+  - {id: orient, label: 방향 잡기, detail: 구조와 핵심 디렉토리 개요 요청}
+  - {id: locate, label: 관련 코드 찾기, detail: 행동과 데이터 흐름을 추적}
+  - {id: plan, label: 변경 계획, detail: 영향 범위와 검증 기준 정리}
+  - {id: implement, label: 구현, detail: 작은 단위로 변경을 적용}
+  - {id: verify, label: 검증, detail: 테스트와 실제 결과를 확인}
+edges:
+  - {source: orient, target: locate}
+  - {source: locate, target: plan}
+  - {source: plan, target: implement}
+  - {source: implement, target: verify}
+  - {source: verify, target: locate}
+source_refs:
+  - {document_id: common-workflows, section_id: 2a120253ee29, source_hash: 710f83fdb4a491f4035e8ed21c8f1041e4f3c9ce7c81bd975eb68bd5e8d2d383}
+  - {document_id: common-workflows, section_id: 595991d28cf8, source_hash: 075be5aa1733f4d06152a6018384a5477a8b5564c8558de7babcc5121aedd7b6}
+  - {document_id: common-workflows, section_id: ba75d7d3fedd, source_hash: e013a98b3d1b3fef69c376dfd802f1fd23b98662b4bf9cc66808287f4418d0cd}
+alt_text: 방향 잡기, 관련 코드 찾기, 계획, 구현, 검증이 반복되는 작업 루프
+caption: 복잡한 작업일수록 탐색과 계획을 구현 전에 분리합니다.

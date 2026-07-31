@@ -13,6 +13,15 @@ uv run claude-map build-data \
   --corpus data/normalized/json \
   --concepts content/concepts.yaml \
   --output web/public/data/concept-map.json
+uv run claude-map build-reader \
+  --corpus data/normalized/json \
+  --mirror-commit "$(jq -r '.commit' content/mirror-snapshot.json)" \
+  --mirror-updated-at "$(jq -r '.updated_at' content/mirror-snapshot.json)" \
+  --output web/public/data/docs
+uv run claude-map build-visuals \
+  --corpus data/normalized/json \
+  --specs content/visuals \
+  --output web/public/visuals
 npm ci --prefix web
 npm test --prefix web -- --run
 npm run build --prefix web

@@ -1,0 +1,126 @@
+{
+  "count": 11,
+  "mirror": {
+    "repository": "krnomad/claude-code-docs",
+    "commit": "e5f0432c7f0e9c682a3980e4fdeb112a83fed88c",
+    "updated_at": "2026-07-31T09:05:51.295629Z",
+    "status": "local"
+  },
+  "groups": [
+    {
+      "id": "core-concepts",
+      "title": "핵심 개념",
+      "count": 5,
+      "document_ids": [
+        "how-claude-code-works",
+        "features-overview",
+        "claude-directory",
+        "context-window",
+        "prompt-caching"
+      ]
+    },
+    {
+      "id": "using-claude-code",
+      "title": "Claude Code 사용하기",
+      "count": 6,
+      "document_ids": [
+        "memory",
+        "permission-modes",
+        "sessions",
+        "common-workflows",
+        "prompt-library",
+        "best-practices"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "how-claude-code-works",
+      "title": "Claude Code의 작동 방식",
+      "category": "core-concepts",
+      "official_url": "https://code.claude.com/docs/ko/how-claude-code-works",
+      "data_path": "data/docs/how-claude-code-works.json",
+      "visual_id": "doc-how-claude-code-works"
+    },
+    {
+      "id": "features-overview",
+      "title": "Claude Code 확장하기",
+      "category": "core-concepts",
+      "official_url": "https://code.claude.com/docs/ko/features-overview",
+      "data_path": "data/docs/features-overview.json",
+      "visual_id": "doc-features-overview"
+    },
+    {
+      "id": "claude-directory",
+      "title": ".claude 디렉토리 탐색",
+      "category": "core-concepts",
+      "official_url": "https://code.claude.com/docs/ko/claude-directory",
+      "data_path": "data/docs/claude-directory.json",
+      "visual_id": "doc-claude-directory"
+    },
+    {
+      "id": "context-window",
+      "title": "컨텍스트 윈도우 살펴보기",
+      "category": "core-concepts",
+      "official_url": "https://code.claude.com/docs/ko/context-window",
+      "data_path": "data/docs/context-window.json",
+      "visual_id": "doc-context-window"
+    },
+    {
+      "id": "prompt-caching",
+      "title": "Claude Code가 프롬프트 캐싱을 사용하는 방법",
+      "category": "core-concepts",
+      "official_url": "https://code.claude.com/docs/ko/prompt-caching",
+      "data_path": "data/docs/prompt-caching.json",
+      "visual_id": "doc-prompt-caching"
+    },
+    {
+      "id": "memory",
+      "title": "Claude가 프로젝트를 기억하는 방법",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/memory",
+      "data_path": "data/docs/memory.json",
+      "visual_id": "doc-memory"
+    },
+    {
+      "id": "permission-modes",
+      "title": "권한 모드 선택",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/permission-modes",
+      "data_path": "data/docs/permission-modes.json",
+      "visual_id": "doc-permission-modes"
+    },
+    {
+      "id": "sessions",
+      "title": "세션 관리",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/sessions",
+      "data_path": "data/docs/sessions.json",
+      "visual_id": "doc-sessions"
+    },
+    {
+      "id": "common-workflows",
+      "title": "일반적인 워크플로우",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/common-workflows",
+      "data_path": "data/docs/common-workflows.json",
+      "visual_id": "doc-common-workflows"
+    },
+    {
+      "id": "prompt-library",
+      "title": "프롬프트 라이브러리",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/prompt-library",
+      "data_path": "data/docs/prompt-library.json",
+      "visual_id": "doc-prompt-library"
+    },
+    {
+      "id": "best-practices",
+      "title": "Claude Code 모범 사례",
+      "category": "using-claude-code",
+      "official_url": "https://code.claude.com/docs/ko/best-practices",
+      "data_path": "data/docs/best-practices.json",
+      "visual_id": "doc-best-practices"
+    }
+  ]
+}

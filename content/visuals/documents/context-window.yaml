@@ -1,0 +1,22 @@
+id: doc-context-window
+title: 컨텍스트 윈도우 타임라인
+kind: document
+description: 작업 정보가 들어오고 공간이 차면 압축되며 핵심 상태가 유지되는 과정
+nodes:
+  - {id: input, label: 새 입력, detail: 대화와 파일 및 도구 출력 유입}
+  - {id: active, label: 활성 맥락, detail: 현재 판단에 직접 쓰이는 작업대}
+  - {id: compact, label: 압축, detail: 공간이 차면 과거 정보를 요약}
+  - {id: retained, label: 유지 정보, detail: 지침과 핵심 작업 상태를 보존}
+  - {id: inspect, label: 세션 확인, detail: 남은 맥락과 소비량을 점검}
+edges:
+  - {source: input, target: active}
+  - {source: active, target: compact}
+  - {source: compact, target: retained}
+  - {source: retained, target: active}
+  - {source: active, target: inspect}
+source_refs:
+  - {document_id: context-window, section_id: ad5125bb925e, source_hash: c28f7977f09ae250afca3ef48761d05237bdd931e2a9bc7f062fa048c00cbc0e}
+  - {document_id: context-window, section_id: 2847c1502b47, source_hash: e64987e068c7e1323b6d25e873b0008c341c75f857204bae32ab4eeb5766c4e3}
+  - {document_id: context-window, section_id: f25e44128e38, source_hash: 7ee920b9adffae9bab2f228edf55dc258100354cc0a12292f4aaf6e05a9c4bfe}
+alt_text: 입력, 활성 맥락, 압축, 유지 정보, 세션 확인으로 구성된 컨텍스트 타임라인
+caption: 컨텍스트는 무한 저장소가 아니라 현재 작업을 위한 제한된 작업대입니다.

@@ -1,0 +1,504 @@
+{
+  "count": 16,
+  "document_count": 11,
+  "cluster_count": 5,
+  "stale_count": 0,
+  "visuals": [
+    {
+      "id": "cluster-agent-system",
+      "title": "큰 개념 01 · 작동 원리",
+      "kind": "cluster",
+      "description": "모델과 도구, 컨텍스트와 검증이 하나의 에이전트 시스템으로 순환",
+      "alt_text": "사용자 목표에서 모델, 도구, 환경 결과, 검증을 거쳐 다시 모델로 돌아가는 시스템",
+      "caption": "Claude Code의 핵심은 도구를 쓰고 결과를 다시 읽는 순환입니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/cluster-agent-system.svg",
+      "png_path": "visuals/png/cluster-agent-system.png",
+      "source_refs": [
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "06f5823ff494",
+          "anchor": "the-agentic-loop",
+          "sha256": "6353b427fd157e43488155b2d4c034848bed7d7a89f3a2e2acb3e93a9707c79c"
+        },
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "31cc7f6dfa7c",
+          "anchor": "models",
+          "sha256": "f43cb41bd9e4c1585f511c0d767b95370998c37532923991aca9b0d9895e88cf"
+        },
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "c112e11e79bb",
+          "anchor": "tools",
+          "sha256": "ac3dfa0dc784f5170ab532acfa7d71b1dab6a6f0201c3cebdc0e6f0004658232"
+        }
+      ]
+    },
+    {
+      "id": "cluster-context-memory",
+      "title": "큰 개념 02 · 기억과 맥락",
+      "kind": "cluster",
+      "description": "현재 작업대와 지속 지침, 자동 메모리, 캐시가 판단에 공급되는 구조",
+      "alt_text": "CLAUDE.md, 자동 메모리, 프롬프트 캐시가 컨텍스트 윈도우로 모이고 압축되는 구조",
+      "caption": "무엇을 어디에 기억시키는지에 따라 긴 작업의 안정성이 달라집니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/cluster-context-memory.svg",
+      "png_path": "visuals/png/cluster-context-memory.png",
+      "source_refs": [
+        {
+          "document_id": "context-window",
+          "section_id": "2847c1502b47",
+          "anchor": "what-survives-compaction",
+          "sha256": "e64987e068c7e1323b6d25e873b0008c341c75f857204bae32ab4eeb5766c4e3"
+        },
+        {
+          "document_id": "memory",
+          "section_id": "7b23b60755f2",
+          "anchor": "claude-md-vs-auto-memory",
+          "sha256": "a167dbab33553da700af527312915773152000912d80bcabfebd0da074b6bfb5"
+        },
+        {
+          "document_id": "prompt-caching",
+          "section_id": "c979f6c69540",
+          "anchor": "how-the-cache-is-organized",
+          "sha256": "4deb3dd3f0dc320230136bcb12fc2ef53d13dd8d98f77f80618e727486cfa2dd"
+        }
+      ]
+    },
+    {
+      "id": "cluster-extension",
+      "title": "큰 개념 05 · 능력 확장",
+      "kind": "cluster",
+      "description": "핵심 루프에 지식, 전문 절차, 위임, 자동화, 외부 연결을 최소 단위로 추가",
+      "alt_text": "지침, Skill, Subagent, Hook, MCP와 Plugin으로 이어지는 확장 계층",
+      "caption": "기본 루프로 시작하고 반복되는 마찰이 확인될 때 한 층씩 추가합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/cluster-extension.svg",
+      "png_path": "visuals/png/cluster-extension.png",
+      "source_refs": [
+        {
+          "document_id": "features-overview",
+          "section_id": "8f6bc32ff39d",
+          "anchor": "overview",
+          "sha256": "af0a5ba49ce1fc5e23547a2b09fe2c866bbe17c3b7bbe4704e7788a4a0db7743"
+        },
+        {
+          "document_id": "features-overview",
+          "section_id": "ab4d9f3ba433",
+          "anchor": "match-features-to-your-goal",
+          "sha256": "6d7518dc4e1662ac70341455d7668dcf1383f6e187f1a1cd4b4c9420a7c0a937"
+        },
+        {
+          "document_id": "features-overview",
+          "section_id": "5b2e120801cf",
+          "anchor": "understand-how-features-layer",
+          "sha256": "953e99b38cf3ee4aad76c0bfb7642e96002faf498bb17a81cb684c023042de93"
+        }
+      ]
+    },
+    {
+      "id": "cluster-practical-use",
+      "title": "큰 개념 04 · 실전 활용",
+      "kind": "cluster",
+      "description": "목적과 맥락, 탐색, 계획, 구현, 검증을 대화로 조정하는 작업 흐름",
+      "alt_text": "목표와 제약에서 탐색, 계획, 구현, 검증으로 이어지는 실전 활용 흐름",
+      "caption": "좋은 위임은 지시 목록보다 검증 가능한 목표와 맥락에서 시작합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/cluster-practical-use.svg",
+      "png_path": "visuals/png/cluster-practical-use.png",
+      "source_refs": [
+        {
+          "document_id": "common-workflows",
+          "section_id": "2a120253ee29",
+          "anchor": "prompt-recipes",
+          "sha256": "710f83fdb4a491f4035e8ed21c8f1041e4f3c9ce7c81bd975eb68bd5e8d2d383"
+        },
+        {
+          "document_id": "best-practices",
+          "section_id": "3ede5cdd35c1",
+          "anchor": "give-claude-a-way-to-verify-its-work",
+          "sha256": "f205ca561d812596b870af34fe7d28e4938f1a82478543e2f9de3ba2ca8d5a70"
+        },
+        {
+          "document_id": "prompt-library",
+          "section_id": "f02e4744881b",
+          "anchor": "what-makes-these-prompts-work",
+          "sha256": "1bd535d77c52a09fb9cec30dba5fd74af0ef3eb06e9df9beae96fed864594483"
+        }
+      ]
+    },
+    {
+      "id": "cluster-safety-control",
+      "title": "큰 개념 03 · 안전과 통제",
+      "kind": "cluster",
+      "description": "위험에 따라 권한 모드와 사람 검토, 세션 분기와 체크포인트를 배치",
+      "alt_text": "분석, 편집, 외부 부작용에 권한과 체크포인트 및 세션 분기를 배치한 통제 지도",
+      "caption": "자율성은 위험에 맞는 경계와 복구 수단이 있을 때 안전합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/cluster-safety-control.svg",
+      "png_path": "visuals/png/cluster-safety-control.png",
+      "source_refs": [
+        {
+          "document_id": "permission-modes",
+          "section_id": "4f852e19c144",
+          "anchor": "available-modes",
+          "sha256": "7683a8830b562e7a97b65734fb6eaf443673da4c7a0570a1f419ff9ca66c5975"
+        },
+        {
+          "document_id": "permission-modes",
+          "section_id": "bad96da154a7",
+          "anchor": "analyze-before-you-edit-with-plan-mode",
+          "sha256": "b5342d4e9efa337a1dbb4fb8d9b47da70c4ed03edc5692a15998303fea8ac1c9"
+        },
+        {
+          "document_id": "sessions",
+          "section_id": "a00eac503516",
+          "anchor": "resume-a-session",
+          "sha256": "d6466248be5e42af64974c38473fd7bb1e90d7feae1e88b1b330afb402158d7c"
+        }
+      ]
+    },
+    {
+      "id": "doc-best-practices",
+      "title": "검증 가능한 위임",
+      "kind": "document",
+      "description": "충분한 맥락에서 탐색하고 계획한 뒤 코드와 실제 결과를 확인하는 모범 흐름",
+      "alt_text": "구체적 맥락, 탐색, 계획, 구현, 검증으로 이어지는 위임 흐름",
+      "caption": "Claude에게 작업을 맡길 때 검증 수단까지 함께 제공합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-best-practices.svg",
+      "png_path": "visuals/png/doc-best-practices.png",
+      "source_refs": [
+        {
+          "document_id": "best-practices",
+          "section_id": "3ede5cdd35c1",
+          "anchor": "give-claude-a-way-to-verify-its-work",
+          "sha256": "f205ca561d812596b870af34fe7d28e4938f1a82478543e2f9de3ba2ca8d5a70"
+        },
+        {
+          "document_id": "best-practices",
+          "section_id": "3c2cbbbc6221",
+          "anchor": "explore-first-then-plan-then-code",
+          "sha256": "24829b7a72cabb75471f77e9ca5dd44f68bd49546ddca7f717c43e1ac6ea3811"
+        },
+        {
+          "document_id": "best-practices",
+          "section_id": "24ef1775801d",
+          "anchor": "provide-specific-context-in-your-prompts",
+          "sha256": "cb4abfec5dcc907d3a013463783866200ed34ab4a258b1896fc15bb8cdfe247d"
+        }
+      ]
+    },
+    {
+      "id": "doc-claude-directory",
+      "title": ".claude 디렉토리 탐색 지도",
+      "kind": "document",
+      "description": "숨은 구성 요소를 찾고 올바른 파일을 선택하며 참조 문제를 해결하는 흐름",
+      "alt_text": ".claude 디렉토리 탐색부터 설정 문제 해결까지 이어지는 단계",
+      "caption": "파일 이름보다 범위와 우선순위를 함께 확인해야 합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-claude-directory.svg",
+      "png_path": "visuals/png/doc-claude-directory.png",
+      "source_refs": [
+        {
+          "document_id": "claude-directory",
+          "section_id": "a60ad127412b",
+          "anchor": "explore-the-directory",
+          "sha256": "046fcbbb9d9105123760ff3a24aa369e78fd33d2b78b55dfb23c7598667382ee"
+        },
+        {
+          "document_id": "claude-directory",
+          "section_id": "5ed2f746f570",
+          "anchor": "choose-the-right-file",
+          "sha256": "ff056b9251d0b802d4d6da94a8e8581f955210bbebf57a7024b45e31fbf6174b"
+        },
+        {
+          "document_id": "claude-directory",
+          "section_id": "c1b6e706e699",
+          "anchor": "troubleshoot-configuration",
+          "sha256": "290324a8086a2f8d8a87f22035b2402b932acb1758c07ece6478dd487ab09e7a"
+        }
+      ]
+    },
+    {
+      "id": "doc-common-workflows",
+      "title": "실전 작업 루프",
+      "kind": "document",
+      "description": "코드베이스를 이해하고 계획한 뒤 변경과 검증을 반복하는 대표 흐름",
+      "alt_text": "방향 잡기, 관련 코드 찾기, 계획, 구현, 검증이 반복되는 작업 루프",
+      "caption": "복잡한 작업일수록 탐색과 계획을 구현 전에 분리합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-common-workflows.svg",
+      "png_path": "visuals/png/doc-common-workflows.png",
+      "source_refs": [
+        {
+          "document_id": "common-workflows",
+          "section_id": "2a120253ee29",
+          "anchor": "prompt-recipes",
+          "sha256": "710f83fdb4a491f4035e8ed21c8f1041e4f3c9ce7c81bd975eb68bd5e8d2d383"
+        },
+        {
+          "document_id": "common-workflows",
+          "section_id": "595991d28cf8",
+          "anchor": "get-a-quick-codebase-overview",
+          "sha256": "075be5aa1733f4d06152a6018384a5477a8b5564c8558de7babcc5121aedd7b6"
+        },
+        {
+          "document_id": "common-workflows",
+          "section_id": "ba75d7d3fedd",
+          "anchor": "fix-bugs-efficiently",
+          "sha256": "e013a98b3d1b3fef69c376dfd802f1fd23b98662b4bf9cc66808287f4418d0cd"
+        }
+      ]
+    },
+    {
+      "id": "doc-context-window",
+      "title": "컨텍스트 윈도우 타임라인",
+      "kind": "document",
+      "description": "작업 정보가 들어오고 공간이 차면 압축되며 핵심 상태가 유지되는 과정",
+      "alt_text": "입력, 활성 맥락, 압축, 유지 정보, 세션 확인으로 구성된 컨텍스트 타임라인",
+      "caption": "컨텍스트는 무한 저장소가 아니라 현재 작업을 위한 제한된 작업대입니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-context-window.svg",
+      "png_path": "visuals/png/doc-context-window.png",
+      "source_refs": [
+        {
+          "document_id": "context-window",
+          "section_id": "ad5125bb925e",
+          "anchor": "what-the-timeline-shows",
+          "sha256": "c28f7977f09ae250afca3ef48761d05237bdd931e2a9bc7f062fa048c00cbc0e"
+        },
+        {
+          "document_id": "context-window",
+          "section_id": "2847c1502b47",
+          "anchor": "what-survives-compaction",
+          "sha256": "e64987e068c7e1323b6d25e873b0008c341c75f857204bae32ab4eeb5766c4e3"
+        },
+        {
+          "document_id": "context-window",
+          "section_id": "f25e44128e38",
+          "anchor": "when-your-context-fills-up",
+          "sha256": "7ee920b9adffae9bab2f228edf55dc258100354cc0a12292f4aaf6e05a9c4bfe"
+        }
+      ]
+    },
+    {
+      "id": "doc-features-overview",
+      "title": "확장 기능 계층도",
+      "kind": "document",
+      "description": "기본 에이전트 루프 위에 지식, 위임, 자동화, 외부 연결을 더하는 방법",
+      "alt_text": "CLAUDE.md에서 Skills, Hooks, MCP, Plugins로 확장되는 기능 계층",
+      "caption": "반복되는 마찰이 확인될 때 필요한 층만 더합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-features-overview.svg",
+      "png_path": "visuals/png/doc-features-overview.png",
+      "source_refs": [
+        {
+          "document_id": "features-overview",
+          "section_id": "8f6bc32ff39d",
+          "anchor": "overview",
+          "sha256": "af0a5ba49ce1fc5e23547a2b09fe2c866bbe17c3b7bbe4704e7788a4a0db7743"
+        },
+        {
+          "document_id": "features-overview",
+          "section_id": "ab4d9f3ba433",
+          "anchor": "match-features-to-your-goal",
+          "sha256": "6d7518dc4e1662ac70341455d7668dcf1383f6e187f1a1cd4b4c9420a7c0a937"
+        },
+        {
+          "document_id": "features-overview",
+          "section_id": "5b2e120801cf",
+          "anchor": "understand-how-features-layer",
+          "sha256": "953e99b38cf3ee4aad76c0bfb7642e96002faf498bb17a81cb684c023042de93"
+        }
+      ]
+    },
+    {
+      "id": "doc-how-claude-code-works",
+      "title": "에이전트 루프 해부도",
+      "kind": "document",
+      "description": "Claude Code가 맥락을 모으고 도구를 사용한 뒤 결과를 검증하는 반복 구조",
+      "alt_text": "요청 해석, 맥락 수집, 도구 실행, 결과 검증이 순환하는 에이전트 루프",
+      "caption": "한 번의 답변이 아니라 관찰과 행동이 다시 판단으로 돌아오는 반복입니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-how-claude-code-works.svg",
+      "png_path": "visuals/png/doc-how-claude-code-works.png",
+      "source_refs": [
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "06f5823ff494",
+          "anchor": "the-agentic-loop",
+          "sha256": "6353b427fd157e43488155b2d4c034848bed7d7a89f3a2e2acb3e93a9707c79c"
+        },
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "31cc7f6dfa7c",
+          "anchor": "models",
+          "sha256": "f43cb41bd9e4c1585f511c0d767b95370998c37532923991aca9b0d9895e88cf"
+        },
+        {
+          "document_id": "how-claude-code-works",
+          "section_id": "c112e11e79bb",
+          "anchor": "tools",
+          "sha256": "ac3dfa0dc784f5170ab532acfa7d71b1dab6a6f0201c3cebdc0e6f0004658232"
+        }
+      ]
+    },
+    {
+      "id": "doc-memory",
+      "title": "프로젝트 기억의 두 층",
+      "kind": "document",
+      "description": "명시적 CLAUDE.md 지침과 Claude가 축적하는 자동 메모리의 역할 분리",
+      "alt_text": "CLAUDE.md와 자동 메모리가 새 세션의 맥락으로 합쳐지는 두 층 구조",
+      "caption": "지속 규칙은 명시적으로, 관찰된 학습은 자동 메모리로 분리합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-memory.svg",
+      "png_path": "visuals/png/doc-memory.png",
+      "source_refs": [
+        {
+          "document_id": "memory",
+          "section_id": "7b23b60755f2",
+          "anchor": "claude-md-vs-auto-memory",
+          "sha256": "a167dbab33553da700af527312915773152000912d80bcabfebd0da074b6bfb5"
+        },
+        {
+          "document_id": "memory",
+          "section_id": "ad736fdd3607",
+          "anchor": "claude-md-files",
+          "sha256": "88e0d58bdc394985014d087c29d2f8987eb4e40eb7952ae284865b9730b2e534"
+        },
+        {
+          "document_id": "memory",
+          "section_id": "bec2643f1931",
+          "anchor": "choose-where-to-put-claude-md-files",
+          "sha256": "6e318812033d0d3222d5713fa54dc11169c5dc114f4fe2ec5eef2864df700183"
+        }
+      ]
+    },
+    {
+      "id": "doc-permission-modes",
+      "title": "권한 모드 선택 행렬",
+      "kind": "document",
+      "description": "분석과 편집의 위험도에 따라 자율성의 경계를 선택하는 방법",
+      "alt_text": "Default, Plan, acceptEdits, Auto와 사람 검토 지점을 비교한 권한 흐름",
+      "caption": "안전은 모든 행동을 막는 것이 아니라 위험에 맞는 확인 지점을 두는 일입니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-permission-modes.svg",
+      "png_path": "visuals/png/doc-permission-modes.png",
+      "source_refs": [
+        {
+          "document_id": "permission-modes",
+          "section_id": "4f852e19c144",
+          "anchor": "available-modes",
+          "sha256": "7683a8830b562e7a97b65734fb6eaf443673da4c7a0570a1f419ff9ca66c5975"
+        },
+        {
+          "document_id": "permission-modes",
+          "section_id": "9cef9b9c986a",
+          "anchor": "auto-approve-file-edits-with-acceptedits-mode",
+          "sha256": "4d4fe5f729ff6f85607d1cd250020bf5fa4eb828d9562e7262a3bb3baebc522b"
+        },
+        {
+          "document_id": "permission-modes",
+          "section_id": "bad96da154a7",
+          "anchor": "analyze-before-you-edit-with-plan-mode",
+          "sha256": "b5342d4e9efa337a1dbb4fb8d9b47da70c4ed03edc5692a15998303fea8ac1c9"
+        }
+      ]
+    },
+    {
+      "id": "doc-prompt-caching",
+      "title": "프롬프트 캐시 구조",
+      "kind": "document",
+      "description": "안정적인 프롬프트 접두부를 재사용하고 변경 지점 뒤를 다시 계산하는 구조",
+      "alt_text": "안정 접두부가 캐시에 저장되고 변경 지점에서 무효화되는 흐름",
+      "caption": "자주 변하는 정보는 뒤에 둘수록 안정적인 접두부를 오래 재사용합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-prompt-caching.svg",
+      "png_path": "visuals/png/doc-prompt-caching.png",
+      "source_refs": [
+        {
+          "document_id": "prompt-caching",
+          "section_id": "c979f6c69540",
+          "anchor": "how-the-cache-is-organized",
+          "sha256": "4deb3dd3f0dc320230136bcb12fc2ef53d13dd8d98f77f80618e727486cfa2dd"
+        },
+        {
+          "document_id": "prompt-caching",
+          "section_id": "85773a372d53",
+          "anchor": "where-the-cache-lives",
+          "sha256": "7580d032905f44dd8a80558c6ca1a64d6cc59d624006be3cd16a692e03215197"
+        },
+        {
+          "document_id": "prompt-caching",
+          "section_id": "56e2f00ee119",
+          "anchor": "actions-that-invalidate-the-cache",
+          "sha256": "983edc706956cb32ae158ff34d4abfa5bc418193b8baad4ab30fda29cfc32dac"
+        }
+      ]
+    },
+    {
+      "id": "doc-prompt-library",
+      "title": "좋은 프롬프트의 구성",
+      "kind": "document",
+      "description": "단계 지시 대신 결과와 맥락, 검증 방법, 출력 형식을 결합하는 구조",
+      "alt_text": "결과, 맥락, 검증 방법, 출력 형식, 방향 조정으로 이루어진 프롬프트 구조",
+      "caption": "Claude가 스스로 성공 여부를 확인할 수 있는 목표를 줍니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-prompt-library.svg",
+      "png_path": "visuals/png/doc-prompt-library.png",
+      "source_refs": [
+        {
+          "document_id": "prompt-library",
+          "section_id": "f02e4744881b",
+          "anchor": "what-makes-these-prompts-work",
+          "sha256": "1bd535d77c52a09fb9cec30dba5fd74af0ef3eb06e9df9beae96fed864594483"
+        },
+        {
+          "document_id": "prompt-library",
+          "section_id": "a81fc177765a",
+          "anchor": "where-these-come-from",
+          "sha256": "7c0d0eddf1bdd9ae9eada027d45bc400a8fb66999b8d1ec38770f0e9c474ffd8"
+        },
+        {
+          "document_id": "prompt-library",
+          "section_id": "ea0541bbe69e",
+          "anchor": "related-resources",
+          "sha256": "4d2a19356676d045a1b10ea6460d5e0abda6b853bb14dc58fe5b73b043579655"
+        }
+      ]
+    },
+    {
+      "id": "doc-sessions",
+      "title": "세션 생명주기",
+      "kind": "document",
+      "description": "세션을 찾고 재개하며 이름을 붙이고 별도 흐름으로 분기하는 과정",
+      "alt_text": "세션 찾기와 재개에서 이름 지정, 분기, 체크포인트로 이어지는 생명주기",
+      "caption": "재개는 연속성을, 분기는 안전한 대안 탐색을 제공합니다.",
+      "status": "current",
+      "svg_path": "visuals/svg/doc-sessions.svg",
+      "png_path": "visuals/png/doc-sessions.png",
+      "source_refs": [
+        {
+          "document_id": "sessions",
+          "section_id": "a00eac503516",
+          "anchor": "resume-a-session",
+          "sha256": "d6466248be5e42af64974c38473fd7bb1e90d7feae1e88b1b330afb402158d7c"
+        },
+        {
+          "document_id": "sessions",
+          "section_id": "3265206fa0f4",
+          "anchor": "where-the-session-picker-looks",
+          "sha256": "bfe5d71e4b58efdc1153b9c44a8ca719f49e19b80c784f65df2f31021a44b847"
+        },
+        {
+          "document_id": "sessions",
+          "section_id": "35e9c4de999f",
+          "anchor": "use-the-session-picker",
+          "sha256": "1645d2e5f04176f49eee00cf2b446f8f4a89cbfc821d4e28f0b71e95784ff9a8"
+        }
+      ]
+    }
+  ]
+}

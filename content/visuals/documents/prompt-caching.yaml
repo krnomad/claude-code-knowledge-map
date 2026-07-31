@@ -1,0 +1,21 @@
+id: doc-prompt-caching
+title: 프롬프트 캐시 구조
+kind: document
+description: 안정적인 프롬프트 접두부를 재사용하고 변경 지점 뒤를 다시 계산하는 구조
+nodes:
+  - {id: prefix, label: 안정 접두부, detail: 시스템 지침과 도구 정의를 앞에 배치}
+  - {id: cache, label: 캐시 적중, detail: 동일한 앞부분의 계산을 재사용}
+  - {id: change, label: 변경 지점, detail: 모델과 설정 및 도구 변화 감지}
+  - {id: invalidate, label: 캐시 무효화, detail: 변경 이후 블록을 다시 계산}
+  - {id: reuse, label: 비용 절감, detail: 변하지 않은 공통 맥락을 재활용}
+edges:
+  - {source: prefix, target: cache}
+  - {source: cache, target: reuse}
+  - {source: change, target: invalidate}
+  - {source: invalidate, target: cache}
+source_refs:
+  - {document_id: prompt-caching, section_id: c979f6c69540, source_hash: 4deb3dd3f0dc320230136bcb12fc2ef53d13dd8d98f77f80618e727486cfa2dd}
+  - {document_id: prompt-caching, section_id: 85773a372d53, source_hash: 7580d032905f44dd8a80558c6ca1a64d6cc59d624006be3cd16a692e03215197}
+  - {document_id: prompt-caching, section_id: 56e2f00ee119, source_hash: 983edc706956cb32ae158ff34d4abfa5bc418193b8baad4ab30fda29cfc32dac}
+alt_text: 안정 접두부가 캐시에 저장되고 변경 지점에서 무효화되는 흐름
+caption: 자주 변하는 정보는 뒤에 둘수록 안정적인 접두부를 오래 재사용합니다.

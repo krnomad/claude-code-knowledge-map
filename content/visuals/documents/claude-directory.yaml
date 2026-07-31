@@ -1,0 +1,21 @@
+id: doc-claude-directory
+title: .claude 디렉토리 탐색 지도
+kind: document
+description: 숨은 구성 요소를 찾고 올바른 파일을 선택하며 참조 문제를 해결하는 흐름
+nodes:
+  - {id: explore, label: 디렉토리 탐색, detail: 프로젝트와 사용자 범위 확인}
+  - {id: hidden, label: 숨은 항목, detail: 표시되지 않는 구성과 상태 찾기}
+  - {id: choose, label: 파일 선택, detail: 목적에 맞는 설정 파일 결정}
+  - {id: reference, label: 참조 확인, detail: 파일 관계와 적용 범위 추적}
+  - {id: repair, label: 문제 해결, detail: 충돌과 우선순위를 검증}
+edges:
+  - {source: explore, target: hidden}
+  - {source: hidden, target: choose}
+  - {source: choose, target: reference}
+  - {source: reference, target: repair}
+source_refs:
+  - {document_id: claude-directory, section_id: a60ad127412b, source_hash: 046fcbbb9d9105123760ff3a24aa369e78fd33d2b78b55dfb23c7598667382ee}
+  - {document_id: claude-directory, section_id: 5ed2f746f570, source_hash: ff056b9251d0b802d4d6da94a8e8581f955210bbebf57a7024b45e31fbf6174b}
+  - {document_id: claude-directory, section_id: c1b6e706e699, source_hash: 290324a8086a2f8d8a87f22035b2402b932acb1758c07ece6478dd487ab09e7a}
+alt_text: .claude 디렉토리 탐색부터 설정 문제 해결까지 이어지는 단계
+caption: 파일 이름보다 범위와 우선순위를 함께 확인해야 합니다.

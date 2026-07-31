@@ -1,0 +1,21 @@
+id: doc-prompt-library
+title: 좋은 프롬프트의 구성
+kind: document
+description: 단계 지시 대신 결과와 맥락, 검증 방법, 출력 형식을 결합하는 구조
+nodes:
+  - {id: outcome, label: 원하는 결과, detail: 무엇을 달성할지 먼저 설명}
+  - {id: context, label: 관련 맥락, detail: 파일과 제약 및 배경을 제공}
+  - {id: verify, label: 검증 방법, detail: 테스트와 측정 기준을 명시}
+  - {id: format, label: 출력 형식, detail: 사용할 대상과 표현 방식을 지정}
+  - {id: iterate, label: 방향 조정, detail: 중간 결과에 피드백하여 반복}
+edges:
+  - {source: outcome, target: context}
+  - {source: context, target: verify}
+  - {source: verify, target: format}
+  - {source: format, target: iterate}
+source_refs:
+  - {document_id: prompt-library, section_id: f02e4744881b, source_hash: 1bd535d77c52a09fb9cec30dba5fd74af0ef3eb06e9df9beae96fed864594483}
+  - {document_id: prompt-library, section_id: a81fc177765a, source_hash: 7c0d0eddf1bdd9ae9eada027d45bc400a8fb66999b8d1ec38770f0e9c474ffd8}
+  - {document_id: prompt-library, section_id: ea0541bbe69e, source_hash: 4d2a19356676d045a1b10ea6460d5e0abda6b853bb14dc58fe5b73b043579655}
+alt_text: 결과, 맥락, 검증 방법, 출력 형식, 방향 조정으로 이루어진 프롬프트 구조
+caption: Claude가 스스로 성공 여부를 확인할 수 있는 목표를 줍니다.
