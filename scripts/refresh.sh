@@ -17,6 +17,7 @@ uv run claude-map build-reader \
   --corpus data/normalized/json \
   --mirror-commit "$(jq -r '.commit' content/mirror-snapshot.json)" \
   --mirror-updated-at "$(jq -r '.updated_at' content/mirror-snapshot.json)" \
+  --asset-manifest content/reader-assets.json \
   --output web/public/data/docs
 uv run claude-map build-visuals \
   --corpus data/normalized/json \

@@ -10,6 +10,14 @@ export function assetUrl(path: string, baseUrl = import.meta.env.BASE_URL): stri
   return `${normalizedBase}${path.replace(/^\/+/, "")}`;
 }
 
+export function embeddableAssetUrl(
+  path: string,
+  baseUrl = import.meta.env.BASE_URL,
+  origin = globalThis.location.origin
+): string {
+  return new URL(assetUrl(path, baseUrl), `${origin.replace(/\/$/, "")}/`).href;
+}
+
 export function conceptMapUrl(baseUrl: string): string {
   const normalizedBase = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${normalizedBase}data/concept-map.json`;

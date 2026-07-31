@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { assetUrl } from "../data";
+import { embeddableAssetUrl } from "../data";
 import type { AtlasVisualEntry } from "../types";
 
 
@@ -13,6 +13,8 @@ interface AtlasVisualProps {
 export function AtlasVisual({ visual, onOpenSource }: AtlasVisualProps) {
   const [expanded, setExpanded] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const svgUrl = embeddableAssetUrl(visual.svg_path);
+  const pngUrl = embeddableAssetUrl(visual.png_path);
 
   useEffect(() => {
     if (!expanded) {
@@ -41,7 +43,7 @@ export function AtlasVisual({ visual, onOpenSource }: AtlasVisualProps) {
         onClick={() => setExpanded(true)}
         aria-label={`${visual.title} 확대`}
       >
-        <img src={assetUrl(visual.png_path)} alt={visual.alt_text} />
+        <img src={pngUrl} alt={visual.alt_text} />
         <span>확대해서 보기 ↗</span>
       </button>
       <figcaption>
@@ -58,15 +60,15 @@ export function AtlasVisual({ visual, onOpenSource }: AtlasVisualProps) {
               <strong>{visual.title}</strong>
             </div>
             <div className="visual-lightbox-actions">
-              <a href={assetUrl(visual.svg_path)} download>SVG 다운로드</a>
-              <a href={assetUrl(visual.png_path)} download>PNG 다운로드</a>
+              <a href={svgUrl} target="_blank" rel="noreferrer">SVG 임베드 열기</a>
+              <a href={pngUrl} target="_blank" rel="noreferrer">PNG 임베드 열기</a>
               <button type="button" onClick={() => setExpanded(false)} aria-label="확대 보기 닫기">
                 ×
               </button>
             </div>
           </div>
           <div className="visual-lightbox-canvas">
-            <img src={assetUrl(visual.svg_path)} alt={visual.alt_text} />
+            <img src={svgUrl} alt={visual.alt_text} />
           </div>
           <div className="visual-lightbox-footer">
             <span>{visual.caption}</span>

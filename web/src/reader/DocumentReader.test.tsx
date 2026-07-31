@@ -62,10 +62,19 @@ const document = {
       source_id: "7b23b60755f2",
       heading: "CLAUDE.md vs 자동 메모리",
       level: 2
+    },
+    {
+      id: "view-and-edit-with-/memory",
+      source_id: "inline-code-heading",
+      heading: "`/memory`로 보기 및 편집",
+      level: 3
     }
   ],
   sections: [],
-  markdown: "# Claude가 프로젝트를 기억하는 방법\n\n## CLAUDE.md vs 자동 메모리\n\n본문"
+  markdown:
+    "# Claude가 프로젝트를 기억하는 방법\n\n"
+    + "## CLAUDE.md vs 자동 메모리\n\n본문\n\n"
+    + "### `/memory`로 보기 및 편집\n\n세부 본문"
 } as const;
 
 
@@ -91,6 +100,10 @@ describe("full-screen document reader", () => {
       "CLAUDE.md vs 자동 메모리"
     );
     expect(screen.getByRole("article")).toHaveTextContent("본문");
+    expect(screen.getByRole("heading", { name: "/memory로 보기 및 편집" })).toHaveAttribute(
+      "id",
+      "view-and-edit-with-/memory"
+    );
     expect(screen.getByRole("link", { name: /공식 원문/ })).toHaveAttribute(
       "href",
       document.official_url
@@ -116,6 +129,42 @@ describe("full-screen document reader", () => {
     expect(onOpenDocument).toHaveBeenCalledWith("how-claude-code-works", null);
     await user.click(screen.getByRole("button", { name: "전체 지도" }));
     expect(onBack).toHaveBeenCalledWith("context-memory");
+  });
+
+  it("routes every local body link through the reader and keeps external links external", async () => {
+    const user = userEvent.setup();
+    const onOpenDocument = vi.fn();
+    const linkedDocument = {
+      ...document,
+      markdown:
+        "# Claude가 프로젝트를 기억하는 방법\n\n"
+        + "## CLAUDE.md vs 자동 메모리\n\n"
+        + "[다른 보관 문서](#doc=how-claude-code-works&section=the-agentic-loop)\n\n"
+        + "[현재 문서 섹션](#claude-md-vs-auto-memory)\n\n"
+        + "[범위 밖 공식 문서](https://code.claude.com/docs/ko/model-config)\n\n"
+        + "![로컬 공식 다이어그램](data/docs/assets/agent-loop.svg)"
+    } as const;
+    render(
+      <DocumentReader
+        catalog={catalog}
+        document={linkedDocument}
+        section={null}
+        fromConcept="context-memory"
+        onOpenDocument={onOpenDocument}
+        onBack={vi.fn()}
+      />
+    );
+
+    await user.click(screen.getByRole("link", { name: "다른 보관 문서" }));
+    expect(onOpenDocument).toHaveBeenCalledWith("how-claude-code-works", "the-agentic-loop");
+    await user.click(screen.getByRole("link", { name: "현재 문서 섹션" }));
+    expect(onOpenDocument).toHaveBeenCalledWith("memory", "claude-md-vs-auto-memory");
+    expect(screen.getByRole("link", { name: "범위 밖 공식 문서" })).toHaveAttribute(
+      "target",
+      "_blank"
+    );
+    expect(screen.getByRole("img", { name: "로컬 공식 다이어그램" }).getAttribute("src"))
+      .toMatch(/^https?:\/\//);
   });
 
   it("collapses both sidebars for focus mode", async () => {

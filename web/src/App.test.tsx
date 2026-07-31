@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -76,11 +76,17 @@ describe("Claude Code knowledge map", () => {
     const user = userEvent.setup();
     render(<App initialData={fixturePayload} />);
 
-    await user.click(screen.getByRole("button", { name: /기억과 맥락/ }));
+    const conceptButton = screen.getByRole("button", { name: /기억과 맥락/ });
+    expect(within(conceptButton).getByText("관련 문서 1")).toBeVisible();
+
+    await user.click(conceptButton);
 
     expect(screen.getByRole("heading", { name: "기억과 맥락" })).toBeVisible();
     expect(screen.getByText("핵심 질문")).toBeVisible();
-    expect(screen.getByRole("link", { name: /이 사이트에서 읽기/ })).toHaveAttribute(
+    expect(screen.getByRole("heading", { name: "문서로 이어서 읽기" })).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Claude Code의 작동 방식 본문 열기" })
+    ).toHaveAttribute(
       "href",
       "#doc=how-claude-code-works&section=the-context-window&from=context-memory"
     );

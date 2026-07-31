@@ -119,6 +119,9 @@ export function ConceptMap({
                 <small>{cluster.eyebrow.split("·")[1]}</small>
                 <strong>{cluster.title}</strong>
                 <em>{cluster.keywords.slice(0, 3).join(" · ")}</em>
+                <span className="node-document-count">
+                  관련 문서 {new Set(cluster.sources.map((source) => source.document_id)).size}
+                </span>
               </span>
               <span className="node-arrow" aria-hidden="true">↗</span>
             </button>

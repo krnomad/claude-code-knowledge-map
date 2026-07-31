@@ -1,0 +1,25 @@
+{
+  "count": 5,
+  "assets": {
+    "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/context-loading.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=aab139e750494a237ae2e0c8f9139b0a": {
+      "path": "data/docs/assets/features-overview-context-loading.svg",
+      "sha256": "297d8f42b6b8552fee2c65fd7b23dd312779e8bf8bf9742cdc7ae2fa8e997213"
+    },
+    "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agentic-loop.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=4a30fb7ce2815012a9f27c955e2c6bb0": {
+      "path": "data/docs/assets/how-claude-code-works-agentic-loop.svg",
+      "sha256": "2af5f35955f56d708eb3d2ef0dbd671624f099af065f5f612410e0efe5cde076"
+    },
+    "https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/session-continuity.svg?fit=max&auto=format&n=ikqp3_70mqIahteV&q=85&s=04ed0984a58e4127e05b3640265241a3": {
+      "path": "data/docs/assets/how-claude-code-works-session-continuity.svg",
+      "sha256": "c145081bbf69b5448013989f3c582014ebe5ea90423d2a7b4a2fabc2f976538a"
+    },
+    "https://mintcdn.com/claude-code/VbDJw--l6T9a9Wvm/images/prompt-caching-prefix.svg?fit=max&auto=format&n=VbDJw--l6T9a9Wvm&q=85&s=f2e8f0b8298a50305fe428ca3f1d1594": {
+      "path": "data/docs/assets/prompt-caching-prefix.svg",
+      "sha256": "a7db0f1c8c69ce163423faca76e1f8983e98fc02f9b72439b0c116f2f197d68f"
+    },
+    "https://mintcdn.com/claude-code/_xqph1dUOslCOwsj/images/prompt-caching-prefix-dark.svg?fit=max&auto=format&n=_xqph1dUOslCOwsj&q=85&s=297dc1c639f0915cae858d0c4b6f3be5": {
+      "path": "data/docs/assets/prompt-caching-prefix-dark.svg",
+      "sha256": "1ee81e45d72eee63f49565b6ca43b57bf7df297b5299e29dbbca9438ed175344"
+    }
+  }
+}

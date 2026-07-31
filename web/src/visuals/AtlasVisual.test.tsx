@@ -35,10 +35,16 @@ describe("Technical Atlas visual", () => {
     await user.click(screen.getByRole("button", { name: /확대/ }));
 
     expect(screen.getByRole("dialog", { name: visual.title })).toBeVisible();
-    expect(screen.getByRole("link", { name: "SVG 다운로드" })).toHaveAttribute(
+    const svgLink = screen.getByRole("link", { name: "SVG 임베드 열기" });
+    expect(svgLink.getAttribute("href")).toMatch(/^https?:\/\//);
+    expect(svgLink).toHaveAttribute(
       "href",
-      expect.stringContaining("visuals/svg/doc-memory.svg")
+      expect.stringContaining("/visuals/svg/doc-memory.svg")
     );
+    expect(screen.getByRole("link", { name: "PNG 임베드 열기" }).getAttribute("href"))
+      .toMatch(/^https?:\/\//);
+    expect(screen.getAllByRole("img", { name: visual.alt_text })[1].getAttribute("src"))
+      .toMatch(/^https?:\/\//);
     expect(screen.getAllByText("문서 기반 재구성")).toHaveLength(2);
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

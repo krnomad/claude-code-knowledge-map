@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { isValidElement, useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { embeddableAssetUrl } from "../data";
 import type {
   AtlasVisualEntry,
   ReaderCatalog,
@@ -22,9 +23,28 @@ interface DocumentReaderProps {
 }
 
 
+function nodeText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(nodeText).join("");
+  }
+  if (isValidElement<{ children?: React.ReactNode }>(node)) {
+    return nodeText(node.props.children);
+  }
+  return "";
+}
+
+
+function headingLabel(value: string): string {
+  return value.replace(/`([^`]+)`/g, "$1").replace(/\s+/g, " ").trim();
+}
+
+
 function headingId(children: React.ReactNode, toc: readonly ReaderTocItem[]): string | undefined {
-  const label = String(children);
-  return toc.find((item) => item.heading === label)?.id;
+  const label = headingLabel(nodeText(children));
+  return toc.find((item) => headingLabel(item.heading) === label)?.id;
 }
 
 
@@ -177,10 +197,46 @@ export function DocumentReader({
               h4: ({ children }) => <h4 id={headingId(children, document.toc)}>{children}</h4>,
               a: ({ href, children }) => {
                 if (href?.startsWith("#doc=")) {
-                  return <a href={href}>{children}</a>;
+                  const params = new URLSearchParams(href.slice(1));
+                  const documentId = params.get("doc");
+                  const targetSection = params.get("section");
+                  return (
+                    <a
+                      href={href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        if (documentId) {
+                          onOpenDocument(documentId, targetSection);
+                        }
+                      }}
+                    >
+                      {children}
+                    </a>
+                  );
+                }
+                if (href?.startsWith("#")) {
+                  const targetSection = decodeURIComponent(href.slice(1));
+                  return (
+                    <a
+                      href={href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        openSection(targetSection);
+                      }}
+                    >
+                      {children}
+                    </a>
+                  );
                 }
                 return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
-              }
+              },
+              img: ({ src, alt }) => src ? (
+                <img
+                  src={embeddableAssetUrl(src)}
+                  alt={alt ?? ""}
+                  loading="lazy"
+                />
+              ) : null
             }}
           >
             {document.markdown}

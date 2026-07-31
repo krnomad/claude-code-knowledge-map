@@ -12,7 +12,12 @@ from claude_map.concepts import (
 from claude_map.manifest import load_manifest
 from claude_map.models import CrawlReport
 from claude_map.pipeline import run_crawl
-from claude_map.reader import build_reader_catalog, verify_mirror_snapshot, write_reader_data
+from claude_map.reader import (
+    build_reader_catalog,
+    load_reader_assets,
+    verify_mirror_snapshot,
+    write_reader_data,
+)
 from claude_map.visuals import (
     build_visual_assets,
     load_visual_specs,
@@ -41,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
     build_reader.add_argument("--corpus", type=Path, required=True)
     build_reader.add_argument("--mirror-commit", required=True)
     build_reader.add_argument("--mirror-updated-at", required=True)
+    build_reader.add_argument("--asset-manifest", type=Path, required=True)
     build_reader.add_argument("--output", type=Path, required=True)
 
     build_visuals = commands.add_parser("build-visuals")
@@ -77,10 +83,15 @@ def main() -> None:
         return
 
     if arguments.command == "build-reader":
+        reader_assets = load_reader_assets(
+            arguments.asset_manifest,
+            arguments.output.parent.parent,
+        )
         catalog, documents = build_reader_catalog(
             load_corpus(arguments.corpus),
             mirror_commit=arguments.mirror_commit,
             mirror_updated_at=arguments.mirror_updated_at,
+            reader_assets=reader_assets,
         )
         write_reader_data(arguments.output, catalog, documents)
         print(arguments.output)
