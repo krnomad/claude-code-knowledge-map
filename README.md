@@ -41,6 +41,12 @@ curl http://127.0.0.1:4174/healthz
 접속합니다. 서버는 SPA 하위 경로를 `index.html`로 돌려주며 모든 응답에
 `Cache-Control: no-store`를 사용합니다.
 
+## GitHub Pages
+
+`main` 브랜치에 푸시하면 `.github/workflows/pages.yml`이 UI 테스트와 빌드를 실행하고
+GitHub Pages에 배포합니다. 프로젝트 사이트 하위 경로에서도 자산과
+`data/concept-map.json`을 찾도록 저장소 이름 기반 경로를 빌드 시 주입합니다.
+
 ## 데이터 구조
 
 - `data/raw/`: 수집한 HTML과 공식 Markdown 원본, Git에서 제외
